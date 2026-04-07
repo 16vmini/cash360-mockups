@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash360 App Mockups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+        
+        .apps-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .phone {
+            width: 320px;
+            height: 640px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .status-bar {
+            height: 44px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .app-content {
+            height: calc(100% - 44px);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .app-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .app-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .card.success { border-left-color: #2ecc71; }
+        .card.warning { border-left-color: #f39c12; }
+        .card.danger { border-left-color: #e74c3c; }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .metric:last-child { margin-bottom: 0; }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .metric-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .metric-value.success { color: #2ecc71; }
+        .metric-value.warning { color: #f39c12; }
+        .metric-value.danger { color: #e74c3c; }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .button.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .location-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .location-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .location-item:last-child {
+            border-bottom: none;
+        }
+        
+        .location-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .location-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-online { background: #d5edda; color: #155724; }
+        .status-offline { background: #f8d7da; color: #721c24; }
+        .status-maintenance { background: #fff3cd; color: #856404; }
+        
+        .nav-tabs {
+            display: flex;
+            background: #ecf0f1;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .ocs-branding {
+            background: linear-gradient(135deg, #273d82 0%, #1e2f6b 100%);
+        }
+        
+        .mockup-label {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cash360 Mobile Apps - Mockups</h1>
+        
+        <div class="apps-container">
+            <!-- Customer Admin App -->
+            <div>
+                <div class="phone">
+                    <div class="screen">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <span>Cash360 Admin</span>
+                            <span>⚡ 🔋</span>
+                        </div>
+                        <div class="app-content">
+                            <div class="app-title">Cash360 Dashboard</div>
+                            <div class="app-subtitle">Multi-location cash management</div>
+                            
+                            <div class="nav-tabs">
+                                <div class="nav-tab active">Overview</div>
+                                <div class="nav-tab">Locations</div>
+                                <div class="nav-tab">Reports</div>
+                            </div>
+                            
+                            <div class="card success">
+                                <div class="metric">
+                                    <span class="metric-label">Today's Deposits</span>
+                                    <span class="metric-value success">£12,450.00</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Locations Online</span>
+                                    <span class="metric-value success">8/8</span>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="metric">
+                                    <span class="metric-label">Pending Collections</span>
+                                    <span class="metric-value warning">3</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Next Collection</span>
+                                    <span class="metric-value">Tomorrow 10:30</span>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="margin-bottom: 10px;">Recent Activity</h3>
+                                <div class="location-list">
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">Store #001 - Oxford St</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">Deposit: £2,340.00</div>
+                                        </div>
+                                        <div class="location-status status-online">Online</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">Store #003 - Regent St</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">Collection completed</div>
+                                        </div>
+                                        <div class="location-status status-online">Online</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">Store #005 - Camden</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">Maintenance required</div>
+                                        </div>
+                                        <div class="location-status status-maintenance">Service</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="button">Generate Report</button>
+                            <button class="button secondary">Schedule Collection</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mockup-label">Customer Admin App</div>
+            </div>
+            
+            <!-- OCS Licensing/Admin App -->
+            <div>
+                <div class="phone">
+                    <div class="screen">
+                        <div class="status-bar ocs-branding">
+                            <span>9:41</span>
+                            <span>OCS Cash360 Admin</span>
+                            <span>⚡ 🔋</span>
+                        </div>
+                        <div class="app-content">
+                            <div class="app-title">OCS Admin Portal</div>
+                            <div class="app-subtitle">Cash360 License Management</div>
+                            
+                            <div class="nav-tabs">
+                                <div class="nav-tab active">Clients</div>
+                                <div class="nav-tab">Licenses</div>
+                                <div class="nav-tab">Support</div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="metric">
+                                    <span class="metric-label">Active Clients</span>
+                                    <span class="metric-value success">247</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Total Locations</span>
+                                    <span class="metric-value">1,832</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Monthly Revenue</span>
+                                    <span class="metric-value success">£485,600</span>
+                                </div>
+                            </div>
+                            
+                            <div class="card warning">
+                                <div class="metric">
+                                    <span class="metric-label">License Renewals</span>
+                                    <span class="metric-value warning">12 This Month</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Support Tickets</span>
+                                    <span class="metric-value danger">5 Open</span>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <h3 style="margin-bottom: 10px;">Recent Client Activity</h3>
+                                <div class="location-list">
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">Retail Chain Ltd</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">45 locations • £12k/month</div>
+                                        </div>
+                                        <div class="location-status status-online">Active</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">QuickMart Solutions</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">License expires 30 days</div>
+                                        </div>
+                                        <div class="location-status status-maintenance">Renewal</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div>
+                                            <div class="location-name">Corner Shop Group</div>
+                                            <div style="font-size: 12px; color: #7f8c8d;">Support ticket #4521</div>
+                                        </div>
+                                        <div class="location-status status-offline">Issue</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="button">Add New Client</button>
+                            <button class="button secondary">License Analytics</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mockup-label">OCS Licensing Admin App</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
